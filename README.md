@@ -1,9 +1,9 @@
-# Cancer Gene Dependency Dashboard
+## Cancer Gene Dependency Dashboard
 
-Applied machine learning to large-scale functional genomics data from DepMap to model cancer gene dependencies. 
-Implemented data preprocessing pipelines, trained both global and lineage-specific predictive models, and compared linear and non-linear approaches. 
+Applied machine learning to large-scale genomics data from DepMap to model cancer gene dependencies. 
+Implemented data preprocessing pipelines, trained global, cancer-specific, and random forest predictive models, and compared linear and non-linear approaches. 
 Integrated model outputs into a PostgreSQL database and designed Power BI-ready outputs to support exploratory analysis and hypothesis generation for cancer research.
----
+
 
 ## Overview
 
