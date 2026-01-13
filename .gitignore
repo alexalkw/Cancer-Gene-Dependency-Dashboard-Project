@@ -1,0 +1,57 @@
+# ========================
+# Python & virtual envs
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.depmap_analysis/
+
+# ========================
+# Data files
+# ========================
+# Raw and processed data
+/data/raw/
+/data/processed/
+
+# Large CSV / Parquet / intermediate files
+*.csv
+*.parquet
+*.tsv
+
+# ========================
+# Environment / secrets
+# ========================
+.env
+.env.*
+*.key
+*.pem
+
+# ========================
+# Jupyter / notebooks
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# IDE / OS-specific
+# ========================
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# ========================
+# Logs & temp
+# ========================
+*.log
+*.tmp
+*.bak
