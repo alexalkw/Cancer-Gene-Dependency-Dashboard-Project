@@ -23,7 +23,7 @@ This project demonstrates:
 - **Model**: ElasticNet Regression
 - **Scope**: All cancer types combined
 - **Purpose**: Establish a linear baseline
-- **Evaluation Metric**: R² score (~0.07)
+- **Evaluation Metric**: R² score 
 
 **Features**
 - Gene expression
