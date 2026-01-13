@@ -11,9 +11,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 import os
 
-# ----------------------------
 # Config
-# ----------------------------
 DATA_PATH = "../data/processed/gene_dependency_filtered.parquet"
 
 # PostgreSQL credentials (update or use environment variables)
@@ -30,10 +28,7 @@ TARGET = "GeneEffect"
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
 
-# ----------------------------
 # Load filtered dataset
-# ----------------------------
-print("Loading filtered dataset...")
 df = pd.read_parquet(DATA_PATH)
 
 # Keep features + target + identifiers
@@ -47,18 +42,12 @@ df["high_impact"] = df["high_impact"].fillna(0)
 X = df[FEATURES]
 y = df[TARGET]
 
-# ----------------------------
 # Split data
-# ----------------------------
-print("Splitting data...")
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
 )
 
-# ----------------------------
 # Train ElasticNet
-# ----------------------------
-print("Training global ElasticNet baseline model...")
 pipeline = Pipeline([
     ("imputer", SimpleImputer(strategy="median")),
     ("scaler", StandardScaler()),
@@ -67,9 +56,7 @@ pipeline = Pipeline([
 
 pipeline.fit(X_train, y_train)
 
-# ----------------------------
 # Evaluate
-# ----------------------------
 y_pred = pipeline.predict(X_test)
 r2 = r2_score(y_test, y_pred)
 print(f"Global baseline R²: {r2:.4f}")
@@ -78,9 +65,7 @@ print("\nModel coefficients:")
 for f, c in zip(FEATURES, pipeline.named_steps["model"].coef_):
     print(f"{f}: {c:.4f}")
 
-# ----------------------------
 # Save predictions for Power BI
-# ----------------------------
 df_test = X_test.copy()
 df_test["GeneEffect_true"] = y_test
 df_test["GeneEffect_pred"] = y_pred

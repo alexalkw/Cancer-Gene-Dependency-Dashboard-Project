@@ -9,9 +9,7 @@ from sklearn.metrics import r2_score
 from sklearn.impute import SimpleImputer
 import os
 
-# ----------------------------
 # Config
-# ----------------------------
 DATA_PATH = "../data/processed/gene_dependency_filtered.parquet"
 
 # PostgreSQL credentials (update or use environment variables)
@@ -28,10 +26,7 @@ TARGET = "GeneEffect"
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
 
-# ----------------------------
 # Load data
-# ----------------------------
-print("Loading filtered dataset...")
 df = pd.read_parquet(DATA_PATH)
 
 # Keep relevant columns
@@ -41,14 +36,10 @@ df = df[FEATURES + [TARGET, "OncotreeLineage", "ModelID", "Gene"]].dropna(subset
 df["lof"] = df["lof"].fillna(0)
 df["high_impact"] = df["high_impact"].fillna(0)
 
-# ----------------------------
 # Prepare PostgreSQL
-# ----------------------------
 engine = create_engine(DB_URL)
 
-# ----------------------------
 # Train lineage-specific Random Forest
-# ----------------------------
 all_predictions = []
 
 lineages = df["OncotreeLineage"].unique()
@@ -97,9 +88,7 @@ for lineage in lineages:
     
     all_predictions.append(df_pred)
 
-# ----------------------------
 # Combine all predictions
-# ----------------------------
 df_all_preds = pd.concat(all_predictions, ignore_index=True)
 print(f"\nTotal predictions: {df_all_preds.shape[0]} rows")
 

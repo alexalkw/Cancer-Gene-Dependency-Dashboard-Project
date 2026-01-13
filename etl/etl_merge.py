@@ -6,7 +6,6 @@ PATH_CNV = "../data/raw/OmicsCNGeneWGS.csv"
 PATH_MUT = "../data/raw/OmicsSomaticMutations.csv"
 PATH_MODEL = "../data/raw/Model.csv"
 
-print("Loading files...")
 
 # Load main tables
 gene_effect = pd.read_csv(PATH_EFFECT)
@@ -23,38 +22,28 @@ meta_cols = [
 ]
 metadata = model[meta_cols]
 
-# -------------------------
 # CRISPR Gene Effect (label)
-# -------------------------
 gene_effect_long = gene_effect.melt(
     id_vars=["ModelID"],
     var_name="Gene",
     value_name="GeneEffect"
 )
 
-# -------------------------
 # Expression
-# -------------------------
 expr_long = expression.melt(
     id_vars=["ModelID"],
     var_name="Gene",
     value_name="Expression"
 )
 
-# -------------------------
 # CNV
-# -------------------------
 cnv_long = cnv.melt(
     id_vars=["ModelID"],
     var_name="Gene",
     value_name="CNV"
 )
 
-print("Loading mutation file (this may take a few minutes)...")
-
-# -------------------------
 # Mutations (aggregated)
-# -------------------------
 mut_usecols = ["ModelID", "HugoSymbol", "LikelyLoF", "VepImpact"]
 
 mut_chunks = []
@@ -79,9 +68,7 @@ mut_gene = (
        .rename(columns={"HugoSymbol": "Gene"})
 )
 
-# -------------------------
 # Merge everything
-# -------------------------
 merged = (
     gene_effect_long
         .merge(expr_long, on=["ModelID", "Gene"], how="left")
@@ -92,9 +79,7 @@ merged = (
 
 print("Final merged shape:", merged.shape)
 
-# -------------------------
 # Save
-# -------------------------
 merged.to_parquet("../data/processed/gene_dependency_long.parquet")
 merged.to_csv("../data/processed/gene_dependency_long.csv", index=False)
 

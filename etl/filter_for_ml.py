@@ -1,6 +1,5 @@
 import pandas as pd
 
-print("Loading merged dataset...")
 df = pd.read_parquet("../data/processed/gene_dependency_long.parquet")
 
 print("Original shape:", df.shape)
